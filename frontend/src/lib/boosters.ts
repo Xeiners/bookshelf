@@ -122,7 +122,7 @@ export const emptyTally = (): DropTally => ({ packs: 0, cards: { COMMON: 0, RARE
 
 /** Ajoute un booster ouvert au relevé (copie, l'entrée est intacte). */
 /** Boosters achetés, ou ouverts, d'un coup : au plus (comme le serveur). */
-export const MAX_PACKS_AT_ONCE = 6
+export const MAX_PACKS_AT_ONCE = 30
 
 export function addToTally(tally: DropTally, rarities: readonly Rarity[], packs = 1): DropTally {
   const cards = { ...tally.cards }

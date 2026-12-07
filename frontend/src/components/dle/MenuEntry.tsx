@@ -74,7 +74,7 @@ export function DailyStatus({ progress }: { progress: DleOverview['daily']['mang
 }
 
 /**
- * Le booster contre des Poussières : un tap ouvre l'achat (de 1 à 6 boosters, rangés dans la
+ * Le booster contre des Poussières : un tap ouvre l'achat (de 1 à 30 boosters, rangés dans la
  * réserve) ; sinon, ce qu'il reste à gagner.
  */
 export function BoosterEntry({ balance, price }: { balance: number; price: number }) {

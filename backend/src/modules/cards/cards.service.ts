@@ -486,7 +486,8 @@ export async function openBooster(
     // Statistique du profil : compte aussi les ouvertures de recette.
     await tx.user.update({ where: { id: userId }, data: { boostersOpened: { increment: packs } } })
     return { cards, status: status!, series, packs }
-  })
+    // Jusqu'à 30 boosters (120 cartes) : quelques centaines de requêtes, plus que les 5 s par défaut au besoin.
+  }, { timeout: 20_000 })
 }
 
 /**

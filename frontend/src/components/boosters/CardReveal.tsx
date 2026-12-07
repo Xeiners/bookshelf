@@ -24,6 +24,8 @@ const MIN_VIEW_MS = [350, 450, 600]
 const DECK_DEPTH = 4
 /** Chaque carte de derrière dépasse d'autant vers le haut. */
 const PEEK = 14
+/** Au-delà de tant de cartes (10 boosters), la rangée de pastilles laisse place à une jauge. */
+const CROWDED = 40
 
 /** Place d'une carte dans le paquet : 0, le dessus ; derrière, un peu plus haute, plus petite et penchée. */
 const deckPose = (position: number, index: number) => {
@@ -761,7 +763,7 @@ export function CardReveal({ cards, layout, deckWidth, onAllRevealed, onInspect,
                   </span>
                 )}
                 <div data-bob className="relative h-full w-full transition-opacity duration-200" style={selection && !picked ? { opacity: 0.5 } : undefined}>
-                  <CollectibleCard card={pulled.card} width={width} lazy={false} effects={effects} interactive={!many} badge={badgeOf(pulled)} />
+                  <CollectibleCard card={pulled.card} width={width} lazy={cards.length > CROWDED} effects={effects} interactive={!many} badge={badgeOf(pulled)} />
                 </div>
               </button>
             )
@@ -858,6 +860,15 @@ export function CardReveal({ cards, layout, deckWidth, onAllRevealed, onInspect,
         {/* Zone de hauteur FIXE : titre de la rareté, pastilles, « Passer ». */}
         <div className="flex h-32 w-full flex-col items-center justify-start gap-3">
           <RarityTitle pulled={spot === null ? null : (cards[spot] ?? null)} index={spot} />
+          {cards.length > CROWDED ? (
+            // Des dizaines de boosters : une pastille par carte ne tiendrait plus, une jauge et un compteur.
+            <div className="flex w-[min(80vw,20rem)] items-center gap-2.5">
+              <div aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+                <div className="h-full rounded-full bg-[#ffe39a] transition-[width] duration-300" style={{ width: `${(Math.min(passedCount + 1, cards.length) / cards.length) * 100}%` }} />
+              </div>
+              <span className="text-[11px] font-semibold text-[#fff4c8]/80 tabular-nums">{t.boosters.deck.counter(Math.min(passedCount + 1, cards.length), cards.length)}</span>
+            </div>
+          ) : (
           <div className={`flex max-w-[min(90vw,26rem)] flex-wrap items-center justify-center ${many ? 'gap-1' : 'gap-1.5'}`} aria-label={t.boosters.deck.counter(Math.min(passedCount + 1, cards.length), cards.length)} role="img">
             {sequence.map((cardIndex, step) => {
               const pulled = cards[cardIndex]!
@@ -875,6 +886,7 @@ export function CardReveal({ cards, layout, deckWidth, onAllRevealed, onInspect,
               )
             })}
           </div>
+          )}
           <button type="button" onClick={skip} className="rounded-full border border-[#ffe39a]/25 px-4 py-1.5 text-[11px] tracking-[0.12em] text-[#fff4c8]/80 uppercase hover:bg-[#ffe39a]/10">
             {t.boosters.deck.skip}
           </button>

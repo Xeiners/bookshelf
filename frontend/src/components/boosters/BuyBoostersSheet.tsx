@@ -19,7 +19,7 @@ interface BuyBoostersSheetProps {
 }
 
 /**
- * Achat de boosters contre des Poussières : on en choisit de 1 à 6, ils rejoignent la réserve
+ * Achat de boosters contre des Poussières : on en choisit de 1 à 30, ils rejoignent la réserve
  * (à ouvrir quand on veut, un par un ou plusieurs d'un coup).
  */
 export function BuyBoostersSheet({ price, balance, onClose }: BuyBoostersSheetProps) {

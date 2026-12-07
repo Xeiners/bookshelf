@@ -21,7 +21,7 @@ const alpha = (tint: string, percent: number) => `color-mix(in srgb, ${tint} ${p
 
 /*
  * La boutique, sous l'autel des boosters : dépenser ses Poussières sans quitter les activités.
- * En vitrine, deux boosters côte à côte — le classique (de 1 à 6, rangés dans la réserve) et le
+ * En vitrine, deux boosters côte à côte — le classique (de 1 à 30, rangés dans la réserve) et le
  * Légendaire (acheté et ouvert d'un coup) — puis la boîte mystère de la garde-robe du Manga
  * Runner : la gratuite du jour, ou une payée, ouverte directement ici.
  */
@@ -237,7 +237,7 @@ export function ShopBanners() {
         )}
       </div>
 
-      {/* Les boosters, en vitrine : le classique (de 1 à 6, dans la réserve) et le Légendaire (acheté et ouvert d'un coup). */}
+      {/* Les boosters, en vitrine : le classique (de 1 à 30, dans la réserve) et le Légendaire (acheté et ouvert d'un coup). */}
       <div className="grid grid-cols-2 gap-2.5">
         <ProductCard
           name={t.activities.shop.boosterName}

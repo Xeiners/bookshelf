@@ -116,7 +116,7 @@ export const fr = {
     shop: {
       title: 'Boutique',
       boosterName: 'Booster',
-      boosterTag: '1 à 6',
+      boosterTag: '1 à 30',
       boosterShort: 'Série 3, rangés dans ta réserve.',
       boxEyebrow: 'Boutique · Manga Runner',
       boxBody: 'Une pièce de garde-robe culte pour ton aventurier.',
@@ -281,6 +281,9 @@ export const fr = {
       open: (count: number) => (count > 1 ? `Ouvrir ${count} boosters · ${count * 4} cartes` : 'Ouvrir 1 booster'),
       option: (count: number) => `${count} booster${plural(count, '', 's')}`,
       badge: (count: number) => `${count} boosters · ${count * 4} cartes`,
+      less: 'Un booster de moins',
+      more: 'Un booster de plus',
+      max: (count: number) => `Max · ${count}`,
     },
     share: {
       open: 'Informer',

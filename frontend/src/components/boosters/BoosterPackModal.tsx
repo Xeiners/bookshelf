@@ -84,7 +84,7 @@ export function BoosterPackModal() {
   const preset = useUiStore((state) => SOLE_SERIES ?? (state.boosterPreview ? LIVE_SERIES[LIVE_SERIES.length - 1]! : state.boosterSeries))
   /** Ouvrir plusieurs boosters d'un coup : un compte, au moins deux en stock, hors pack Légendaire (et hors aperçu). */
   const countable = (legendaryPack: boolean) => !legendaryPack && !preview && boosters.signedIn && (boosters.unlimited || boosters.available >= 2)
-  /** Au plus : le stock (6 au plus). */
+  /** Au plus : le stock (`MAX_PACKS_AT_ONCE` au plus). */
   const maxPacks = boosters.unlimited ? MAX_PACKS_AT_ONCE : Math.max(1, Math.min(MAX_PACKS_AT_ONCE, boosters.available))
   /** Boosters ouverts d'un coup ; `null` : à choisir. */
   const [packs, setPacks] = useState<number | null>(() => (countable(legendary) ? null : 1))
@@ -605,7 +605,7 @@ function Roulette({ width, result, onLanded }: { width: number; result: CardSeri
   )
 }
 
-/** Combien de boosters ouvrir d'un coup : de 1 à 6 (le stock), 4 cartes chacun. */
+/** Combien de boosters ouvrir d'un coup : de 1 à `MAX_PACKS_AT_ONCE` (le stock), 4 cartes chacun. */
 function PackCount({ max, available, series, width, onPick }: { max: number; available: number | null; series: CardSeries; width: number; onPick: (count: number) => void }) {
   const t = useT()
   const ref = useRef<HTMLDivElement>(null)

@@ -108,7 +108,7 @@ export const en: Dictionary = {
     shop: {
       title: 'Shop',
       boosterName: 'Booster',
-      boosterTag: '1 to 6',
+      boosterTag: '1 to 30',
       boosterShort: 'Series 3, kept in your stock.',
       boxEyebrow: 'Shop · Manga Runner',
       boxBody: 'An iconic wardrobe piece for your adventurer.',
@@ -271,6 +271,9 @@ export const en: Dictionary = {
       open: (count: number) => (count > 1 ? `Open ${count} boosters · ${count * 4} cards` : 'Open 1 booster'),
       option: (count: number) => `${count} booster${plural(count, '', 's')}`,
       badge: (count: number) => `${count} boosters · ${count * 4} cards`,
+      less: 'One booster fewer',
+      more: 'One booster more',
+      max: (count: number) => `Max · ${count}`,
     },
     share: {
       open: 'Show off',

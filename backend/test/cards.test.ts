@@ -534,12 +534,12 @@ describe('API — boosters et collection', () => {
     assert.equal((await prisma.user.findUniqueOrThrow({ where: { id: account.userId } })).boostersOpened, 6)
   })
 
-  it('plusieurs boosters d’un coup, stock insuffisant : 409, rien n’est dépensé ; au-delà de 6 : 400', async () => {
+  it('plusieurs boosters d’un coup, stock insuffisant : 409, rien n’est dépensé ; au-delà de 30 : 400', async () => {
     const account = await signedUp()
     const tooMany = await account.request('POST', '/boosters/open', { packs: MAX_BOOSTERS + 1 })
     assert.equal(tooMany.status, 409)
     assert.equal((await account.request('GET', '/boosters/status')).body.available, MAX_BOOSTERS)
-    assert.equal((await account.request('POST', '/boosters/open', { packs: 7 })).status, 400)
+    assert.equal((await account.request('POST', '/boosters/open', { packs: 31 })).status, 400)
     const two = await account.request('POST', '/boosters/open', { packs: 2 })
     assert.equal(two.status, 200)
     assert.equal(two.body.cards.length, 2 * CARDS_PER_PACK)
